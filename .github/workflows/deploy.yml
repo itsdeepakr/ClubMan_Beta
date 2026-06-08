@@ -1,0 +1,55 @@
+name: Deploy to Firebase Hosting
+
+on:
+  push:
+    branches: [main]
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    name: Build & Deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    permissions:
+      contents: read
+      id-token: write   # required for Workload Identity Federation (optional)
+
+    environment:
+      name: production
+      url: https://demo-clubman.web.app
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.x"
+          channel: stable
+          cache: true
+
+      - name: Install Flutter dependencies
+        run: flutter pub get
+
+      - name: Analyze (gate)
+        run: flutter analyze
+
+      - name: Build Flutter Web (production)
+        run: |
+          flutter build web \
+            --release \
+            --dart-define=USE_EMULATOR=false \
+            --web-renderer canvaskit
+
+      - name: Deploy to Firebase Hosting
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          projectId: demo-clubman      # replace with real project ID
+          channelId: live

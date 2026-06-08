@@ -1,0 +1,13 @@
+# Code Owners
+# https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
+
+# Global owner — reviews all PRs by default
+*                           @itsdeepakr
+
+# CI/CD and GitHub config
+.github/                    @itsdeepakr
+
+# Firebase security rules — require extra scrutiny
+firestore.rules             @itsdeepakr
+firestore.indexes.json      @itsdeepakr
+firebase.json               @itsdeepakr

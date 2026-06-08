@@ -1,0 +1,77 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helper: only authenticated users can read/write
+    function isAuthed() {
+      return request.auth != null;
+    }
+
+    // Members – authenticated users can read/write
+    match /members/{docId} {
+      allow read, write: if isAuthed();
+    }
+
+    // Subscriptions
+    match /subscriptions/{docId} {
+      allow read, write: if isAuthed();
+    }
+
+    // Wallet transactions – authenticated, no deletes allowed
+    match /wallet_transactions/{docId} {
+      allow read, create: if isAuthed();
+      allow update, delete: if false; // immutable
+    }
+
+    // Liquor items
+    match /liquor_items/{docId} {
+      allow read, write: if isAuthed();
+    }
+
+    // Liquor orders
+    match /liquor_orders/{docId} {
+      allow read, write: if isAuthed();
+    }
+
+    // Guest entries – create + read only, no deletes (immutable log)
+    match /guest_entries/{docId} {
+      allow read, create: if isAuthed();
+      allow update, delete: if false;
+    }
+
+    // Guest fee rules – read all, write authenticated
+    match /guest_fee_rules/{docId} {
+      allow read: if isAuthed();
+      allow write: if isAuthed();
+    }
+
+    // Amenities
+    match /amenities/{docId} {
+      allow read, write: if isAuthed();
+    }
+
+    // Amenity bookings
+    match /amenity_bookings/{docId} {
+      allow read, write: if isAuthed();
+    }
+
+    // Audit logs – create only, absolutely no updates or deletes (immutable)
+    match /audit_logs/{docId} {
+      allow read, create: if isAuthed();
+      allow update, delete: if false;
+    }
+
+    // Daily reports
+    match /daily_reports/{docId} {
+      allow read, create: if isAuthed();
+      allow update, delete: if false;
+    }
+
+    // Config
+    match /config/{docId} {
+      allow read: if isAuthed();
+      allow write: if isAuthed();
+    }
+  }
+}

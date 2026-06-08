@@ -1,0 +1,19 @@
+{
+  "name": "clubman",
+  "version": "1.0.0",
+  "description": "A new Flutter project.",
+  "main": "seed_emulator.js",
+  "directories": {
+    "lib": "lib",
+    "test": "test"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "firebase": "^12.14.0"
+  }
+}
